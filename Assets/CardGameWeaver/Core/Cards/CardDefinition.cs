@@ -54,10 +54,26 @@ namespace CardGameWeaver.Core
 
         /// <summary>
         /// Returns true if this card definition has the provided tag.
+        /// Tags are treated as case insensitive rule ids so authoring does not break
+        /// because of casing differences like Soldier, soldier, or SOLDIER.
         /// </summary>
         public bool HasTag(string tag)
         {
-            return Tags.Contains(tag);
+            if (string.IsNullOrWhiteSpace(tag) || Tags == null)
+                return false;
+
+            foreach (string existingTag in Tags)
+            {
+                if (string.Equals(
+                        existingTag,
+                        tag,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

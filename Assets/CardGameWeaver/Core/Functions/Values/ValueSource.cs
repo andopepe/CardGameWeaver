@@ -8,6 +8,9 @@ namespace CardGameWeaver.Core
     /// ValueSource allows card functions to be reused in many situations.
     /// A value can come from a constant, previous result, named variable,
     /// card metadata, player variable, or game variable.
+    /// 
+    /// Constant values are split into concrete typed fields instead of using
+    /// object storage so Unity can serialize them reliably.
     /// </summary>
     [Serializable]
     public class ValueSource
@@ -15,9 +18,29 @@ namespace CardGameWeaver.Core
         public ValueSourceType SourceType = ValueSourceType.Constant;
 
         /// <summary>
-        /// Used when SourceType is Constant.
+        /// Selected constant type when SourceType is Constant.
         /// </summary>
-        public object ConstantValue;
+        public ValueConstantType ConstantType = ValueConstantType.Int;
+
+        /// <summary>
+        /// Used when SourceType is Constant and ConstantType is Int.
+        /// </summary>
+        public int ConstantIntValue;
+
+        /// <summary>
+        /// Used when SourceType is Constant and ConstantType is Float.
+        /// </summary>
+        public float ConstantFloatValue;
+
+        /// <summary>
+        /// Used when SourceType is Constant and ConstantType is String.
+        /// </summary>
+        public string ConstantStringValue;
+
+        /// <summary>
+        /// Used when SourceType is Constant and ConstantType is Bool.
+        /// </summary>
+        public bool ConstantBoolValue;
 
         /// <summary>
         /// Used when SourceType is NamedVariable.
@@ -47,12 +70,43 @@ namespace CardGameWeaver.Core
         /// </summary>
         public int PlayerId = -1;
 
-        public static ValueSource Constant(object value)
+        public static ValueSource Constant(int value)
         {
             return new ValueSource
             {
                 SourceType = ValueSourceType.Constant,
-                ConstantValue = value
+                ConstantType = ValueConstantType.Int,
+                ConstantIntValue = value
+            };
+        }
+
+        public static ValueSource Constant(float value)
+        {
+            return new ValueSource
+            {
+                SourceType = ValueSourceType.Constant,
+                ConstantType = ValueConstantType.Float,
+                ConstantFloatValue = value
+            };
+        }
+
+        public static ValueSource Constant(string value)
+        {
+            return new ValueSource
+            {
+                SourceType = ValueSourceType.Constant,
+                ConstantType = ValueConstantType.String,
+                ConstantStringValue = value
+            };
+        }
+
+        public static ValueSource Constant(bool value)
+        {
+            return new ValueSource
+            {
+                SourceType = ValueSourceType.Constant,
+                ConstantType = ValueConstantType.Bool,
+                ConstantBoolValue = value
             };
         }
 
@@ -109,7 +163,7 @@ namespace CardGameWeaver.Core
             switch (SourceType)
             {
                 case ValueSourceType.Constant:
-                    return ConstantValue;
+                    return ResolveConstant();
 
                 case ValueSourceType.NamedVariable:
                     return context.GetVariable<object>(VariableName);
@@ -169,6 +223,18 @@ namespace CardGameWeaver.Core
             {
                 return fallback;
             }
+        }
+
+        private object ResolveConstant()
+        {
+            return ConstantType switch
+            {
+                ValueConstantType.Int => ConstantIntValue,
+                ValueConstantType.Float => ConstantFloatValue,
+                ValueConstantType.String => ConstantStringValue,
+                ValueConstantType.Bool => ConstantBoolValue,
+                _ => null
+            };
         }
     }
 }

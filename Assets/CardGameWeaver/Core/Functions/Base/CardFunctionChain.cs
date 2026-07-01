@@ -36,8 +36,14 @@ namespace CardGameWeaver.Core
 
             foreach (CardFunctionStep step in Steps)
             {
-                if (step == null || !step.Enabled)
+                if (step == null)
                     continue;
+
+                if (!step.Enabled)
+                {
+                    context.AddDebug($"Skipped disabled step: {step.GetType().Name}");
+                    continue;
+                }
 
                 context.AddDebug($"Step: {step.GetType().Name}");
                 step.Execute(context);

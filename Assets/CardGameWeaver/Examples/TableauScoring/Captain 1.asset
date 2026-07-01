@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5cb4d4f80ad5d4c9a62afe8a00d758, type: 3}
+  m_Name: Captain 1
+  m_EditorClassIdentifier: CardGameWeaver.Unity::CardGameWeaver.Unity.CardDefinitionAsset
+  cardId: captain
+  displayName: Captain
+  tags:
+  - Leader
+  metadata:
+  - key: coreValue
+    valueType: 0
+    intValue: 5
+    floatValue: 0
+    stringValue: 
+    boolValue: 0
+  functionChains:
+  - chainName: Captain End Game Score
+    trigger: 4
+    steps:
+    - rid: 2759232709841387763
+    - rid: 2759232709841387764
+    - rid: 2759232709841387765
+    - rid: 2759232709841387766
+  references:
+    version: 2
+    RefIds:
+    - rid: 2759232709841387763
+      type: {class: CountCardsWithTagStep, ns: CardGameWeaver.Core, asm: CardGameWeaver.Core}
+      data:
+        StepName: Count Cards With Tag
+        Enabled: 1
+        StoreResultAs: 
+        Zone:
+          IsSharedZone: 0
+          PlayerId: 0
+          ZoneId: tableau
+        RequiredTag: soldier
+    - rid: 2759232709841387764
+      type: {class: MultiplyNumberStep, ns: CardGameWeaver.Core, asm: CardGameWeaver.Core}
+      data:
+        StepName: Multiply Number
+        Enabled: 1
+        StoreResultAs: 
+        Input:
+          SourceType: 2
+          ConstantType: 0
+          ConstantIntValue: 0
+          ConstantFloatValue: 0
+          ConstantStringValue: 
+          ConstantBoolValue: 0
+          VariableName: 
+          MetadataKey: 
+          PlayerVariableName: 
+          GameVariableName: 
+          PlayerId: -1
+        Multiplier: 2
+    - rid: 2759232709841387765
+      type: {class: CapNumberStep, ns: CardGameWeaver.Core, asm: CardGameWeaver.Core}
+      data:
+        StepName: Cap Number
+        Enabled: 1
+        StoreResultAs: 
+        Input:
+          SourceType: 2
+          ConstantType: 0
+          ConstantIntValue: 0
+          ConstantFloatValue: 0
+          ConstantStringValue: 
+          ConstantBoolValue: 0
+          VariableName: 
+          MetadataKey: 
+          PlayerVariableName: 
+          GameVariableName: 
+          PlayerId: -1
+        Maximum: 10
+    - rid: 2759232709841387766
+      type: {class: GainPointsStep, ns: CardGameWeaver.Core, asm: CardGameWeaver.Core}
+      data:
+        StepName: Gain Points
+        Enabled: 1
+        StoreResultAs: 
+        TargetPlayerId: 0
+        Amount:
+          SourceType: 2
+          ConstantType: 0
+          ConstantIntValue: 0
+          ConstantFloatValue: 0
+          ConstantStringValue: 
+          ConstantBoolValue: 0
+          VariableName: 
+          MetadataKey: 
+          PlayerVariableName: 
+          GameVariableName: 
+          PlayerId: -1

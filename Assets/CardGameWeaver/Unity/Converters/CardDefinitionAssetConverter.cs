@@ -1,18 +1,13 @@
+using System.Collections.Generic;
 using CardGameWeaver.Core;
 
 namespace CardGameWeaver.Unity
 {
     /// <summary>
-    /// Converts one Unity CardDefinitionAsset into one core CardDefinition.
-    /// 
-    /// The core CardDefinition should not know anything about Unity assets,
-    /// ScriptableObjects, Sprites, or editor data.
+    /// Converts one Unity CardDefinitionAsset into core CardGameWeaver data.
     /// </summary>
     public static class CardDefinitionAssetConverter
     {
-        /// <summary>
-        /// Converts a Unity card asset into a core card definition.
-        /// </summary>
         public static CardDefinition ToCoreDefinition(CardDefinitionAsset asset)
         {
             if (asset == null)
@@ -43,6 +38,24 @@ namespace CardGameWeaver.Unity
             }
 
             return definition;
+        }
+
+        public static List<CardFunctionChain> ToCoreFunctionChains(CardDefinitionAsset asset)
+        {
+            List<CardFunctionChain> chains = new();
+
+            if (asset == null)
+                return chains;
+
+            foreach (UnityCardFunctionChain unityChain in asset.FunctionChains)
+            {
+                if (unityChain == null)
+                    continue;
+
+                chains.Add(unityChain.ToCoreChain());
+            }
+
+            return chains;
         }
     }
 }

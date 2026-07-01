@@ -14,41 +14,21 @@ namespace CardGameWeaver.Unity
         menuName = "CardGameWeaver/Card Definition")]
     public class CardDefinitionAsset : ScriptableObject
     {
-        [Header("Identity")]
         [SerializeField] private string cardId;
         [SerializeField] private string displayName;
 
-        [Header("Tags")]
         [SerializeField] private List<string> tags = new();
 
-        [Header("Metadata")]
         [SerializeField] private List<CardMetadataEntry> metadata = new();
 
-        /// <summary>
-        /// Stable card definition id.
-        /// This is the id CardInstances will reference.
-        /// </summary>
+        [SerializeField] private List<UnityCardFunctionChain> functionChains = new();
+
         public string CardId => cardId;
-
-        /// <summary>
-        /// Human readable card name.
-        /// </summary>
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? cardId : displayName;
-
-        /// <summary>
-        /// Tags used by queries, scoring, conditions, and game rules.
-        /// </summary>
         public IReadOnlyList<string> Tags => tags;
-
-        /// <summary>
-        /// Game specific key value data.
-        /// Examples: coreValue, cost, attack, health, rank, suit.
-        /// </summary>
         public IReadOnlyList<CardMetadataEntry> Metadata => metadata;
+        public IReadOnlyList<UnityCardFunctionChain> FunctionChains => functionChains;
 
-        /// <summary>
-        /// Checks this card for common authoring problems.
-        /// </summary>
         public List<string> ValidateCard()
         {
             List<string> errors = new();
@@ -75,6 +55,20 @@ namespace CardGameWeaver.Unity
                 if (!seenMetadataKeys.Add(entry.Key))
                 {
                     errors.Add($"Duplicate metadata key: '{entry.Key}'.");
+                }
+            }
+
+            foreach (UnityCardFunctionChain chain in functionChains)
+            {
+                if (chain == null)
+                {
+                    errors.Add("Function chain list contains a null chain.");
+                    continue;
+                }
+
+                foreach (string chainError in chain.ValidateChain())
+                {
+                    errors.Add($"Function chain '{chain.ChainName}': {chainError}");
                 }
             }
 

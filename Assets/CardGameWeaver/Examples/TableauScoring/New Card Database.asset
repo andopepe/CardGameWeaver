@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: New Card Database
   m_EditorClassIdentifier: Assembly-CSharp::CardGameWeaver.Unity.CardDatabaseAsset
   cards:
-  - {fileID: 11400000, guid: 0d8e37a4ae059bf42939cdbb5e7390ec, type: 2}
+  - {fileID: 11400000, guid: 5a87c38beb144524c853ceecaa8be3e7, type: 2}
   - {fileID: 11400000, guid: c91035b02cbc3c24d817fffdcf81fc98, type: 2}

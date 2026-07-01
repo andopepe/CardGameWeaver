@@ -1,4 +1,9 @@
 ﻿<Solution>
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="CardGameWeaver.Core.csproj" />
+  <Project Path="CardGameWeaver.Unity.Editor.csproj" />
+  <Project Path="CardGameWeaver.Unity.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="CardGameWeaver.Examples.TableauScoring.csproj" />
+  <Project Path="CardGameWeaver.Tests.EditMode.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
 </Solution>

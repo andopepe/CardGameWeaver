@@ -10,9 +10,6 @@ namespace CardGameWeaver.Unity
     /// </summary>
     public static class CardDatabaseAssetConverter
     {
-        /// <summary>
-        /// Converts all valid card assets in a database into core CardDefinition objects.
-        /// </summary>
         public static Dictionary<string, CardDefinition> ToCoreDefinitions(CardDatabaseAsset database)
         {
             Dictionary<string, CardDefinition> definitions = new();
@@ -36,9 +33,28 @@ namespace CardGameWeaver.Unity
             return definitions;
         }
 
-        /// <summary>
-        /// Adds all card definitions from a database to an existing GameState.
-        /// </summary>
+        public static Dictionary<string, List<CardFunctionChain>> ToCoreFunctionChains(CardDatabaseAsset database)
+        {
+            Dictionary<string, List<CardFunctionChain>> chainsByCardId = new();
+
+            if (database == null)
+                return chainsByCardId;
+
+            foreach (CardDefinitionAsset cardAsset in database.Cards)
+            {
+                if (cardAsset == null)
+                    continue;
+
+                if (string.IsNullOrWhiteSpace(cardAsset.CardId))
+                    continue;
+
+                chainsByCardId[cardAsset.CardId] =
+                    CardDefinitionAssetConverter.ToCoreFunctionChains(cardAsset);
+            }
+
+            return chainsByCardId;
+        }
+
         public static void AddDefinitionsToState(CardDatabaseAsset database, GameState state)
         {
             if (database == null || state == null)

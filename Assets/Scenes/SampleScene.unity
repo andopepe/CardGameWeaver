@@ -473,9 +473,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 917443998}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af2e305073a39344795bc7974ed89ac4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f7f862e9d3b6cc47826ea90b456bd04, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardGameWeaverAssetDatabaseTest
+  m_EditorClassIdentifier: Assembly-CSharp::CardGameWeaverAssetFunctionChainTest
   cardDatabase: {fileID: 11400000, guid: 18008b4bdc72960468f1266a2411ab0d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
